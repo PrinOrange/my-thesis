@@ -1,0 +1,106 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Run mode: XeLaTeX
+% !TeX program = xelatex
+%  !Mode: "Tex:Utf-8"
+%  Copyright UWC&IoT@NWNU
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass{nwnuthesis}
+
+%===========================================================================
+% 论文基本信息（封面、摘要、关键词）
+%===========================================================================
+
+% ---- 文档配置 ----
+\thesisDegreeType{master}          % 学位类型：master（硕士）/ doctor（博士）
+\thesisAppendixNumbering{ABC}      % 附录编号方式：ABC / jiaYiBing（甲乙丙）/ yiErSan（一二三）
+\thesisAnoymous{true}              % 盲审模式：true 则启用盲审模式
+
+% ---- 索引信息 ----
+\thesisIndex{
+  classificationNumber = {},    % 分类号
+  udcNumber            = {},    % UDC
+  confidentialityLevel = {},    % 密级
+  documentNumber       = 10736, % 编号
+}
+
+% 中英文标题，限 20 个汉字或 60 个英文字符
+\title{面向边缘智能的分布式图神经网络通信高效推理方法研究}
+{Communication-Efficient Distributed Graph Neural Network Inference for Edge Intelligence}
+\thesisDate{2027-05-30}         % 封面日期（yyyy-mm-dd）
+
+% 二选一：专硕信息块（注释掉后启用下面的学硕块）
+\AuthorInformationForProfessionalDegree{
+  authorName                    = 李伟明,
+  supervisorName                = 张伟明~~教授,
+  practiceSupervisorName        = 王伟明~~高级工程师,
+  practiceSupervisorNameEnglish = Senior Engineer Wang Weimin,
+  degreeCategory                = 电子信息,
+  degreeField                   = 计算机技术,
+  authorNameEnglish             = Li Weiming,
+  supervisorNameEnglish         = Professor Zhang Weiming,
+  degreeNameEnglish             = Master of Electronic Information / Education,
+  specialProgram                = {},
+}
+
+% 学硕信息块（与上面的专硕二选一）
+% \AuthorInformationForAcademicDegree{
+%   authorName            = 李伟明,
+%   supervisorName        = 张伟明~~教授,
+%   disciplineAndMajor    = 数学、基础数学,
+%   researchDirection     = 偏微分方程,
+%   authorNameEnglish     = Li Weiming,
+%   supervisorNameEnglish = Professor Zhang Weiming,
+%   degreeNameEnglish     = Master of Science,
+%   specialProgram        = {},
+% }
+
+% ---- 原创性声明与版权使用授权书 ----
+\setupDeclarationPages
+
+% 使文献去重检查在文档最外层生效（不改动文档类）。
+\makeatletter
+\AtEndDocument{\let\bibcite\NAT@testdef}
+\makeatother
+
+% 去掉正文引用的彩色边框，保持黑白打印效果
+
+%===========================================================================
+% 正文
+%===========================================================================
+\begin{document}
+\frontmatter
+\makeCover
+
+%=======================================================
+% 摘要
+%=======================================================
+\input{abstracts/chinese}
+\input{abstracts/english}
+
+\makeTableOfContents
+
+%=======================================================
+% 正文各章
+%=======================================================
+\mainmatter
+
+\input{chapters/chapter01}
+\input{chapters/chapter02}
+\input{chapters/chapter03}
+\input{chapters/chapter04}
+\input{chapters/chapter05}
+\input{chapters/conclusion}
+
+%=======================================================
+% 后置内容
+%=======================================================
+\inputIfNotAnonymous{backmatter/acknowledgements}
+\appendix
+\input{appendix/appendixA}
+\input{appendix/appendixB}
+
+\makeBibliography{references}
+
+\inputIfNotAnonymous{backmatter/publications}
+
+\end{document}
