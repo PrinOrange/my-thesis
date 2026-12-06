@@ -8,6 +8,7 @@
 /*.pdf
 /legacy
 .tmp
+.research
 # --- LaTeX 辅助文件 --------------------------------------------------
 *.aux
 *.bbl
@@ -54,3 +55,12 @@
 *.bak
 *.swp
 ~$*
+.research/checkpoints/
+.research/cache/
+.research/review/
+.research/build/
+*.synctex.gz(busy)
+*-SAVE-ERROR
+_minted/
+_minted-*/
+svg-inkscape/
